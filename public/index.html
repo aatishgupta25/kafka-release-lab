@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Rehearse Kafka releases and inspect exactly what happens to downstream events.">
+  <title>Release Lab · Kafka change rehearsal</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="frame nav">
+      <a class="brand" href="./"><span class="mark" aria-hidden="true">≋</span> Release Lab</a>
+      <div class="nav-actions"><span class="mode" id="mode">Loading</span>
+        <a class="source" href="https://github.com/aatishgupta25/kafka-release-lab">GitHub</a></div>
+    </div>
+  </header>
+  <main class="frame">
+    <section class="intro" aria-labelledby="headline">
+      <p class="eyebrow">KAFKA RELEASE TESTING</p>
+      <h1 id="headline">Rehearse a Kafka change.</h1>
+      <p>Follow an event from the producer to fulfillment and receipts. See what actually happens before a change goes live.</p>
+    </section>
+    <section class="workspace" aria-label="Release workbench">
+      <aside class="scenarios">
+        <h2>Proposed changes</h2>
+        <div id="scenarios" class="scenario-list"></div>
+      </aside>
+      <section class="console" aria-labelledby="scenario-title">
+        <div class="console-head">
+          <div><h2 id="scenario-title">Select a change</h2><p id="description"></p></div>
+          <button class="run" id="run" disabled>Run rehearsal</button>
+        </div>
+        <div class="stages" aria-label="Release flow">
+          <div><span>01</span>Schema check</div><div><span>02</span>Kafka replay</div><div><span>03</span>Consumer checks</div>
+        </div>
+        <div id="verdict" class="result" aria-live="polite">Select a change to get started.</div>
+        <ol id="trace" class="trace" aria-label="Rehearsal evidence"></ol>
+      </section>
+    </section>
+    <section class="benchmark" aria-labelledby="bench-title">
+      <div><h2 id="bench-title">Benchmark</h2><p id="benchmark-mode"></p></div>
+      <div class="stats" id="stats"></div>
+    </section>
+  </main>
+</body>
+</html>
